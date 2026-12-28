@@ -1,0 +1,51 @@
+{{ define "main" }}
+<section class="hero-section">
+  <div class="container">
+    <div class="hello-card">
+      {{ with .Params.status_badge }}
+      <div class="status-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{{ . }}</span>
+      </div>
+      {{ end }}
+
+      <h1 class="hero-title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}
+      <p class="hero-subtitle">{{ . }}</p>
+      {{ end }}
+
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      <div class="telemetry-grid">
+        <div class="telemetry-item">
+          <span class="telemetry-label">Generator</span>
+          <span class="telemetry-value">Hugo Extended v{{ hugo.Version }}</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Content Format</span>
+          <span class="telemetry-value">Markdown + YAML Frontmatter</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Runtime JS / npm Deps</span>
+          <span class="telemetry-value">0 KB / 0 Packages</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">Deployment</span>
+          <span class="telemetry-value">GitHub Actions → Pages</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">
+          View @earthtoernie on GitHub ↗
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/earthtoernie/earthtoernie.github.io" target="_blank" rel="noopener noreferrer">
+          Site Repository &amp; Build Guide ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

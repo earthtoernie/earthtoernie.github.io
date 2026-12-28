@@ -1,0 +1,20 @@
+baseURL = "https://earthtoernie.github.io/"
+locale = "en-US"
+title = "Ernie — earthtoernie"
+enableRobotsTXT = true
+
+[params]
+  author = "Ernie"
+  handle = "earthtoernie"
+  github = "https://github.com/earthtoernie"
+  description = "Hardware, embedded systems, Linux infrastructure, Java/C/C++ engineering — human-crafted and AI-assisted projects."
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    style = "github-dark"
+    tabWidth = 2

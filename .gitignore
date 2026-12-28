@@ -63,3 +63,8 @@ fabric.properties
 
 
 # End of https://www.gitignore.io/api/webstorm+all
+
+# Hugo build output & cache
+/public/
+/resources/
+.hugo_build.lock
