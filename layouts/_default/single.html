@@ -1,45 +1,33 @@
 {{ define "main" }}
-<article class="container">
+<div class="container">
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="{{ "/" | relURL }}">← Back to projects</a>
+    <a href="{{ "/" | relURL }}">← Back to all projects</a>
   </nav>
 
-  <div class="article-box">
-    {{ if eq .Params.category "non-ai" }}
-    <div class="project-context-note project-context-note--non-ai">
-      <span class="context-badge">{{ with .Params.era_label }}{{ . }}{{ else }}Pre-AI / Hand-Built:{{ end }}</span>
-      <span>{{ with .Params.era_note }}{{ . }}{{ else }}Built before AI coding tools — written and debugged entirely by hand.{{ end }}</span>
-    </div>
-    {{ else if eq .Params.category "ai" }}
-    <div class="project-context-note project-context-note--ai">
-      <span class="context-badge">{{ with .Params.era_label }}{{ . }}{{ else }}AI-Assisted:{{ end }}</span>
-      <span>{{ with .Params.era_note }}{{ . }}{{ else }}Built iteratively with AI coding tools and tested on real hardware.{{ end }}</span>
-    </div>
-    {{ end }}
-
-    <header class="article-header-inner">
-      <h1>{{ .Title }}</h1>
-      {{ with .Description }}<p style="margin: 0 0 0.75rem; color: var(--text-muted);">{{ . }}</p>{{ end }}
-
-      {{ with .Params.tech }}
-      <ul class="tag-list" style="margin-bottom: 1rem;">
-        {{ range . }}
-        <li class="tag-item" style="background: #ffffff;">{{ . }}</li>
+  <article class="article-shell">
+    <header class="article-head">
+      <div class="article-head-top">
+        {{ if eq .Params.category "non-ai" }}
+          <span class="era-pill era-pill--non-ai">Pre-AI · Hand-Built</span>
+        {{ else if eq .Params.category "ai" }}
+          <span class="era-pill era-pill--ai">AI-Assisted</span>
         {{ end }}
-      </ul>
-      {{ end }}
-
+        {{ with .Params.tech }}
+          <span class="project-tech" style="margin: 0;">{{ delimit . " · " }}</span>
+        {{ end }}
+      </div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="article-desc">{{ . | markdownify }}</p>{{ end }}
       {{ with .Params.github_url }}
-      <div class="button-row">
-        <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">View Repository on GitHub ↗</a>
-        <span class="project-repo-link" style="color: var(--text-muted);">{{ . }}</span>
+      <div class="project-links">
+        <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
       </div>
       {{ end }}
     </header>
-  </div>
 
-  <div class="prose">
-    {{ .Content }}
-  </div>
-</article>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </article>
+</div>
 {{ end }}

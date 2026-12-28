@@ -1,6 +1,7 @@
 ---
-title: "Ernie (@earthtoernie)"
-lead: "Software and hardware engineer working on embedded microcontrollers, custom PCBs, Linux servers, and Java / JavaFX desktop applications."
+title: "Hi, I'm Ernie."
 ---
 
-The **pre-AI / hand-built projects** are listed first right below — they were built before I used AI tools (given when they were done), including extensive bench debugging of RP2040 PIO timing state machines on a custom PCB and deep Gradle / Java module-system JNI work. Below those is a newer **AI-assisted** desktop tool for managing my encrypted HPE iLO + Ubuntu NAS.
+I build embedded electronics, custom PCBs, Linux tools, and Java / JavaFX desktop apps ([github.com/earthtoernie](https://github.com/earthtoernie)).
+
+The first two projects below were built by hand before AI coding tools existed — including a lot of bench time debugging RP2040 PIO state machines on a custom board and wrestling Java modules with native USB libraries. Below them is a newer desktop app I put together with AI tools to manage my home HPE ProLiant NAS.

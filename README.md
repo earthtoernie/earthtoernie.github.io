@@ -6,7 +6,7 @@ Personal engineering website and project showcase for **Ernie (`@earthtoernie`)*
 
 - **Static Site Generator:** [Hugo](https://gohugo.io/) (single static binary — **zero `node_modules` or npm dependencies**)
 - **Content Format:** Standard Markdown (`.md`) with YAML frontmatter under `content/`
-- **Templates & Styling:** Custom semantic HTML5 templates (`layouts/`) + modern native CSS (`static/css/site.css`) + built-in Chroma syntax highlighting (`github-dark`)
+- **Templates & Styling:** Custom semantic HTML5 templates (`layouts/`) + native CSS (`assets/css/site.css`, content-hash fingerprinted via Hugo Pipes so deploys never hit stale browser CSS caches) + built-in Chroma syntax highlighting (`github`)
 - **CI/CD Deployment:** GitHub Actions (`.github/workflows/deploy.yml`) building and deploying automatically to **GitHub Pages** on every push to `master`
 
 ---

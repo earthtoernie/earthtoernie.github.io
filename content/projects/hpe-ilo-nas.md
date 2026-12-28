@@ -2,31 +2,26 @@
 title: "HPE iLO NAS Manager (hpe_ilo_nas)"
 weight: 1
 category: "ai"
-era_label: "AI-Assisted Project:"
-era_note: "Built iteratively with AI coding tools to replace my original expect/bash scripts, tested end-to-end on an HPE ProLiant MicroServer Gen10 Plus."
 github_url: "https://github.com/earthtoernie/hpe_ilo_nas"
 tech:
-  - "Java 25 (FFM Native API)"
+  - "Java 25 (FFM)"
   - "JavaFX 25"
-  - "Gradle 9 (build-logic)"
-  - "HPE iLO 5 / Redfish REST"
-  - "SSH Virtual Serial Port (VSP)"
-  - "Ubuntu GNOME Keyring (libsecret)"
-  - "LUKS + Samba (SMB 3.1.1)"
+  - "Gradle 9"
+  - "HPE iLO 5 Redfish & VSP"
+  - "Ubuntu Keyring"
+  - "LUKS + Samba"
 image: "/images/hpe-ilo-nas/01-main-pipeline-online.png"
 image_alt: "HPE iLO NAS Manager JavaFX desktop UI showing 4-step traffic-light boot and unlock pipeline"
-image_caption: "4-stage traffic-light boot pipeline: iLO Redfish → Hardware Power → Pre-Boot VSP LUKS Unlock → NAS OS SSH."
-description: "Multi-module Java 25 + JavaFX 25 desktop manager for an HPE ProLiant MicroServer Gen10 Plus — powers on via Redfish, unlocks the full-disk-encrypted Ubuntu boot SSD over iLO's SSH Virtual Serial Port, unlocks 4 TB data drives, and mounts SMB 3.1.1 shares without a commercial NAS appliance."
+image_caption: "4-stage traffic-light pipeline: iLO Redfish → Power → Pre-Boot VSP LUKS Unlock → NAS SSH."
+description: "Java 25 + JavaFX 25 desktop manager for my HPE ProLiant MicroServer Gen10 Plus running encrypted Ubuntu Server and Samba (`SMB 3.1.1`) — built iteratively with AI coding tools to replace my earlier `expect`/bash scripts."
 highlights:
-  - "**4-stage traffic-light pipeline (or 1-click Auto Start & Unlock):** Checks iLO 5 Redfish status, powers on hardware, watches BIOS POST over iLO `vsp`, and unlocks the pre-boot LUKS prompt automatically."
-  - "**Native Ubuntu GNOME Keyring vault via Java 25 FFM:** Binds directly to `libsecret-1.so.0` so no passwords or LUKS disk keys are stored in plaintext files on disk."
-  - "**Built-in SSH terminal & filename-driven Script Runner:** Unlocks secondary 4 TB encrypted SSDs, runs `rsync` mirror backups, and mounts desktop SMB 3.1.1 shares rootlessly via `gio mount`."
-detail_label: "Full Walkthrough & 20 Screenshots →"
+  - "Powers on via iLO 5 Redfish, watches BIOS POST over iLO's SSH Virtual Serial Port (`vsp`), and unlocks the pre-boot OS LUKS prompt in one click."
+  - "Stores credentials in Ubuntu's GNOME Keyring via Java 25's native Foreign Function & Memory (`libsecret`) API — no plaintext key files on disk."
+  - "Built-in SSH terminal and filename-driven Script Runner for unlocking 4 TB data drives, running `rsync` backups, and mounting desktop SMB shares."
+detail_label: "Walkthrough & Screenshots →"
 ---
 
 ## Unlocking My HPE + SMB NAS Without a Commercial NAS Box
-
-**Repository:** [https://github.com/earthtoernie/hpe_ilo_nas](https://github.com/earthtoernie/hpe_ilo_nas)
 
 ![HPE iLO NAS Manager waiting at the boot drive password prompt](/images/hpe-ilo-nas/17-preboot-luks-prompt-yellow.png)
 

@@ -2,18 +2,8 @@
 <div class="container">
   <section class="intro-section">
     <h1 class="intro-title">{{ .Title }}</h1>
-    {{ with .Params.lead }}
-    <p class="intro-lead">{{ . }}</p>
-    {{ end }}
-    <div class="prose intro-note">
+    <div class="intro-prose">
       {{ .Content }}
-    </div>
-    <div class="button-row">
-      <a class="btn btn-primary" href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">
-        GitHub Profile (@earthtoernie) ↗
-      </a>
-      <a class="btn" href="#pre-ai-projects">Pre-AI / Hand-Built Projects ↓</a>
-      <a class="btn" href="#ai-projects">AI-Assisted Projects ↓</a>
     </div>
   </section>
 
@@ -21,11 +11,8 @@
   {{ $nonAi := where $projects "Params.category" "non-ai" }}
   {{ $ai := where $projects "Params.category" "ai" }}
 
-  <section id="pre-ai-projects" class="projects-section">
-    <div class="section-header">
-      <h2 class="section-title">Pre-AI / Hand-Built Projects</h2>
-      <p class="section-desc">Projects built before using AI coding tools — custom KiCad hardware, hands-on bench debugging of RP2040 PIO state machines in C/C++, and Java module-system / JNI Gradle builds.</p>
-    </div>
+  <section id="pre-ai" class="projects-section">
+    <h2 class="section-label">Built by Hand (Pre-AI)</h2>
     <div class="project-stack">
       {{ range $nonAi.ByWeight }}
         {{ partial "project-card.html" . }}
@@ -33,11 +20,8 @@
     </div>
   </section>
 
-  <section id="ai-projects" class="projects-section">
-    <div class="section-header">
-      <h2 class="section-title">AI-Assisted Projects</h2>
-      <p class="section-desc">Newer desktop and Linux server tooling built iteratively with AI coding tools around real hardware.</p>
-    </div>
+  <section id="ai-assisted" class="projects-section">
+    <h2 class="section-label">AI-Assisted</h2>
     <div class="project-stack">
       {{ range $ai.ByWeight }}
         {{ partial "project-card.html" . }}

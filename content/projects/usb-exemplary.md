@@ -1,60 +1,42 @@
 ---
-title: "usb_exemplary — Custom USB Hardware in JavaFX & Modern Java Modules"
+title: "usb_exemplary — Custom USB in JavaFX & Modern Java Modules"
 weight: 2
 category: "non-ai"
-era_label: "Pre-AI Project (Hand-Built):"
-era_note: "Built before AI coding tools — worked through Java ModuleLayer internals, legacy usb4java JNI packaging, and Gradle artifact transforms by hand."
 github_url: "https://github.com/earthtoernie/usb_exemplary"
 tech:
-  - "Java (JPMS Modules)"
+  - "Java (JPMS)"
   - "JavaFX"
-  - "Gradle (Artifact Transforms)"
-  - "usb4java / JNI"
-  - "SQLite (usb.ids)"
-  - "Linux / Raspberry Pi / Windows"
-description: "Multi-module Java & JavaFX desktop project for talking to custom USB devices — pushing Gradle and the Java Module System to wrap legacy native JNI libraries and build a local SQLite USB ID database."
+  - "Gradle Transforms"
+  - "usb4java JNI"
+  - "SQLite"
+description: "Multi-module Java + JavaFX project for talking to custom USB hardware — built by hand before AI coding tools while digging deep into Gradle and the Java Module System (`JPMS`)."
 highlights:
-  - "**Shoehorned `usb4java` into modern Java modules (JPMS):** Used Gradle artifact transforms and module-layer wiring to package legacy `libusb4java` native JNI binaries straight from Maven Central."
-  - "**Cross-platform native USB support:** Tested across **Linux (`x86_64`)**, **Raspberry Pi**, and **Windows** from a single universal Gradle build."
-  - "**Build-time SQLite `usb.ids` database:** Automated Gradle `usbDb` task downloads `linux-usb.org/usb.ids` and compiles a local `usbids.db` SQLite database (with `-PskipUsbDownload=true` for offline/CI builds)."
-  - "**Shared multi-project test configuration:** Centralized `logback-test.xml` injected from `buildSrc` across all subprojects without duplicating test resources."
-detail_label: "Read Project Notes →"
+  - "Uses Gradle artifact transforms and `ModuleLayer` wiring to package legacy `usb4java` and its Maven Central native JNI binaries (`Linux x86_64`, `Raspberry Pi`, `Windows`) into proper Java modules."
+  - "Downloads `linux-usb.org/usb.ids` during the Gradle build to compile an embedded SQLite USB ID database (`-PskipUsbDownload=true` for offline builds)."
+  - "Injects shared `logback-test.xml` test configuration from `buildSrc` across subprojects without duplicating files."
+detail_label: "Project Notes →"
 ---
 
 ## Overview
 
-**Repository:** [https://github.com/earthtoernie/usb_exemplary](https://github.com/earthtoernie/usb_exemplary)
+`usb_exemplary` started before AI coding tools as a Java + JavaFX desktop app for experimenting with custom USB devices, and turned into an in-depth exploration of **Java packaging, the Java Platform Module System (JPMS), native JNI loading, and Gradle build customization**.
 
-**`usb_exemplary`** was started before AI coding tools as a hands-on Java + JavaFX desktop project for interacting with custom USB hardware devices — and turned into a deep dive into **Java packaging, the Java Platform Module System (JPMS), native JNI library loading, and Gradle build engineering**.
+## Highlights
 
-## Key Engineering Highlights
+### Legacy `usb4java` + Native JNI Inside Java Modules
+[`usb4java`](https://github.com/usb4java/usb4java) predates Java modules and ships platform-specific native JNI libraries (`libusb4java.so` / `.dll`) in separate Maven Central artifacts. Using Gradle artifact transforms and explicit module-layer resource exports, the build packages those native binaries cleanly for **Linux (`x86_64`)**, **Raspberry Pi**, and **Windows**.
 
-### 1. Making Legacy `usb4java` + Native JNI Libraries Work with Java Modules
-[`usb4java`](https://github.com/usb4java/usb4java) predates the Java module system and ships platform-specific native JNI shared libraries (`libusb4java.so` / `.dll`) inside separate artifacts on Maven Central (`org.usb4java:libusb4java:1.3.0`).
-
-Using Gradle's artifact transform APIs and explicit `ModuleLayer` / `opens` configuration, this build repackages those native binaries into proper JPMS modules so they load cleanly across:
-- **Linux (`x86_64`)**
-- **Raspberry Pi (ARM)**
-- **Windows**
-
-### 2. Automated Build-Time SQLite USB ID Database (`usbDb`)
-During the build, the `usbDb` subproject downloads the canonical plain-text USB vendor/device registry from `http://www.linux-usb.org/usb.ids` and compiles it into an embedded **SQLite** database (`usbids.db`) bundled with the app.
-
-For offline work or CI environments where remote downloads aren't wanted, the download step can be skipped cleanly with a Gradle property:
+### Build-Time SQLite `usb.ids` Database (`usbDb`)
+The `usbDb` module pulls the plain-text USB vendor/product list from `linux-usb.org/usb.ids` and builds a local **SQLite** database (`usbids.db`) during compilation:
 
 ```bash
 # Run the JavaFX application
 ./gradlew run
 
-# Full clean build while skipping remote linux-usb.org download
+# Build offline without downloading linux-usb.org/usb.ids
 ./gradlew clean build -PskipUsbDownload=true
 ```
 
-### 3. Shared Multi-Module Test Logging & Linux `udev` Notes
-- **Centralized test logging:** A single `logback-test.xml` in `buildSrc/src/main/resources` is wired into every subproject's `processTestResources` output automatically (while still letting individual modules override it locally when needed).
-- **Linux device permissions:** Includes reference `udev` rules (`/etc/udev/rules.d/90-myusb.rules`) for granting non-root user access (`GROUP="dialout", MODE="664"`) to custom USB vendor/product IDs.
-
-## Links
-
-- **GitHub Repository:** [https://github.com/earthtoernie/usb_exemplary](https://github.com/earthtoernie/usb_exemplary)
-- **README on GitHub:** [usb_exemplary/blob/master/README.md](https://github.com/earthtoernie/usb_exemplary/blob/master/README.md)
+### Shared Test Logging & Linux `udev` Rules
+- Centralizes `logback-test.xml` inside `buildSrc/src/main/resources` and wires it into each subproject's `processTestResources` task automatically.
+- Documents Linux `udev` rules (`/etc/udev/rules.d/90-myusb.rules`) for non-root access to custom USB vendor/product IDs.
