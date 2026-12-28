@@ -107,11 +107,12 @@ All site pages are Markdown files inside `content/`:
    title: "My Hardware or Software Project"
    date: 2026-12-27
    draft: false
-   category: "non-ai"          # "non-ai" or "ai"
-   not_ai_banner: true         # Renders oversized "THIS IS NOT AN AI PROJECT" callout
+   category: "non-ai"          # "non-ai" (shown first) or "ai"
+   era_label: "Pre-AI Project (Hand-Built):"
+   era_note: "Done before AI tools — designed and debugged by hand."
    github_url: "https://github.com/earthtoernie/my-repo"
    tech: ["C", "RP2040 PIO", "KiCad"]
-   summary: "One-line summary shown on project showcase cards."
+   description: "One-line summary shown on project showcase cards."
    ---
 
    Write full Markdown documentation, images (`![Board](/images/board.jpg)`), and fenced code blocks here.

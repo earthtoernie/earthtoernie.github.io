@@ -1,0 +1,66 @@
+<article class="project-card">
+  {{ if eq .Params.category "non-ai" }}
+  <div class="project-context-note project-context-note--non-ai">
+    <span class="context-badge">{{ with .Params.era_label }}{{ . }}{{ else }}Pre-AI / Hand-Built:{{ end }}</span>
+    <span>{{ with .Params.era_note }}{{ . }}{{ else }}Built before AI coding tools — written and debugged entirely by hand.{{ end }}</span>
+  </div>
+  {{ else if eq .Params.category "ai" }}
+  <div class="project-context-note project-context-note--ai">
+    <span class="context-badge">{{ with .Params.era_label }}{{ . }}{{ else }}AI-Assisted:{{ end }}</span>
+    <span>{{ with .Params.era_note }}{{ . }}{{ else }}Built iteratively with AI coding tools and tested on real hardware.{{ end }}</span>
+  </div>
+  {{ end }}
+
+  <div class="project-body">
+    <header class="project-header">
+      <h3 class="project-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </h3>
+      {{ with .Params.github_url }}
+      <a class="project-repo-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }} ↗</a>
+      {{ end }}
+    </header>
+
+    {{ with .Params.tech }}
+    <ul class="tag-list" aria-label="Technologies used">
+      {{ range . }}
+      <li class="tag-item">{{ . }}</li>
+      {{ end }}
+    </ul>
+    {{ end }}
+
+    <div class="project-grid {{ if .Params.image }}project-grid--has-media{{ end }}">
+      <div>
+        {{ with .Description }}
+        <p class="project-summary">{{ . }}</p>
+        {{ end }}
+
+        {{ with .Params.highlights }}
+        <ul class="project-highlights">
+          {{ range . }}
+          <li>{{ . | markdownify }}</li>
+          {{ end }}
+        </ul>
+        {{ end }}
+
+        <div class="button-row">
+          {{ with .Params.github_url }}
+          <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          {{ end }}
+          <a class="btn" href="{{ .RelPermalink }}">{{ with .Params.detail_label }}{{ . }}{{ else }}Project Notes →{{ end }}</a>
+        </div>
+      </div>
+
+      {{ with .Params.image }}
+      <figure class="project-media" style="margin: 0;">
+        <a href="{{ $.RelPermalink }}">
+          <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt | default $.Title }}" loading="lazy">
+        </a>
+        {{ with $.Params.image_caption }}
+        <figcaption>{{ . }}</figcaption>
+        {{ end }}
+      </figure>
+      {{ end }}
+    </div>
+  </div>
+</article>

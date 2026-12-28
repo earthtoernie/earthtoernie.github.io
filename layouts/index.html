@@ -1,51 +1,48 @@
 {{ define "main" }}
-<section class="hero-section">
-  <div class="container">
-    <div class="hello-card">
-      {{ with .Params.status_badge }}
-      <div class="status-badge">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>{{ . }}</span>
-      </div>
-      {{ end }}
-
-      <h1 class="hero-title">{{ .Title }}</h1>
-      {{ with .Params.subtitle }}
-      <p class="hero-subtitle">{{ . }}</p>
-      {{ end }}
-
-      <div class="prose">
-        {{ .Content }}
-      </div>
-
-      <div class="telemetry-grid">
-        <div class="telemetry-item">
-          <span class="telemetry-label">Generator</span>
-          <span class="telemetry-value">Hugo Extended v{{ hugo.Version }}</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">Content Format</span>
-          <span class="telemetry-value">Markdown + YAML Frontmatter</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">Runtime JS / npm Deps</span>
-          <span class="telemetry-value">0 KB / 0 Packages</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">Deployment</span>
-          <span class="telemetry-value">GitHub Actions → Pages</span>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">
-          View @earthtoernie on GitHub ↗
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/earthtoernie/earthtoernie.github.io" target="_blank" rel="noopener noreferrer">
-          Site Repository &amp; Build Guide ↗
-        </a>
-      </div>
+<div class="container">
+  <section class="intro-section">
+    <h1 class="intro-title">{{ .Title }}</h1>
+    {{ with .Params.lead }}
+    <p class="intro-lead">{{ . }}</p>
+    {{ end }}
+    <div class="prose intro-note">
+      {{ .Content }}
     </div>
-  </div>
-</section>
+    <div class="button-row">
+      <a class="btn btn-primary" href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">
+        GitHub Profile (@earthtoernie) ↗
+      </a>
+      <a class="btn" href="#pre-ai-projects">Pre-AI / Hand-Built Projects ↓</a>
+      <a class="btn" href="#ai-projects">AI-Assisted Projects ↓</a>
+    </div>
+  </section>
+
+  {{ $projects := where .Site.RegularPages "Section" "projects" }}
+  {{ $nonAi := where $projects "Params.category" "non-ai" }}
+  {{ $ai := where $projects "Params.category" "ai" }}
+
+  <section id="pre-ai-projects" class="projects-section">
+    <div class="section-header">
+      <h2 class="section-title">Pre-AI / Hand-Built Projects</h2>
+      <p class="section-desc">Projects built before using AI coding tools — custom KiCad hardware, hands-on bench debugging of RP2040 PIO state machines in C/C++, and Java module-system / JNI Gradle builds.</p>
+    </div>
+    <div class="project-stack">
+      {{ range $nonAi.ByWeight }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </section>
+
+  <section id="ai-projects" class="projects-section">
+    <div class="section-header">
+      <h2 class="section-title">AI-Assisted Projects</h2>
+      <p class="section-desc">Newer desktop and Linux server tooling built iteratively with AI coding tools around real hardware.</p>
+    </div>
+    <div class="project-stack">
+      {{ range $ai.ByWeight }}
+        {{ partial "project-card.html" . }}
+      {{ end }}
+    </div>
+  </section>
+</div>
 {{ end }}

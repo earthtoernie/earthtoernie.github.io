@@ -3,23 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · Ernie (earthtoernie){{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{{ "/" | relURL }}">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-text">earthtoernie</span>
+        Ernie <span class="brand-handle">(@earthtoernie)</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer" class="nav-pill">
-          GitHub ↗
-        </a>
+        <a href="{{ "/" | relURL }}#pre-ai-projects">Pre-AI Projects</a>
+        <a href="{{ "/" | relURL }}#ai-projects">AI-Assisted Projects</a>
+        <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -30,8 +27,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© {{ now.Year }} {{ .Site.Params.author }} (<code>{{ .Site.Params.handle }}</code>)</span>
-      <span>Built with Hugo {{ hugo.Version }} · Zero npm bloat</span>
+      <span>Ernie (<a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">github.com/earthtoernie</a>)</span>
+      <span>Built with Hugo · <a href="https://github.com/earthtoernie/earthtoernie.github.io" target="_blank" rel="noopener noreferrer">Site Source &amp; Build Guide</a></span>
     </div>
   </footer>
 </body>
