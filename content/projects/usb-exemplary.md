@@ -1,42 +1,44 @@
 ---
-title: "usb_exemplary — Custom USB in JavaFX & Modern Java Modules"
+title: "usb_exemplary — JavaFX GUI Shell for Custom USB Sensors & Devices (WIP)"
 weight: 2
 category: "non-ai"
 github_url: "https://github.com/earthtoernie/usb_exemplary"
 tech:
   - "Java (JPMS)"
   - "JavaFX"
-  - "Gradle Transforms"
-  - "usb4java JNI"
+  - "Gradle"
+  - "usb4java / Native USB JNI"
   - "SQLite"
-description: "Multi-module Java + JavaFX project for talking to custom USB hardware — built by hand before AI coding tools while digging deep into Gradle and the Java Module System (`JPMS`)."
+description: "Work-in-progress Java + JavaFX GUI \"shell\" for connecting custom USB sensors and devices that need native USB driver access — built by hand before AI tools to get native USB libraries working cleanly with the Java Module System (`JPMS`) and learn Gradle in depth."
 highlights:
-  - "Uses Gradle artifact transforms and `ModuleLayer` wiring to package legacy `usb4java` and its Maven Central native JNI binaries (`Linux x86_64`, `Raspberry Pi`, `Windows`) into proper Java modules."
-  - "Downloads `linux-usb.org/usb.ids` during the Gradle build to compile an embedded SQLite USB ID database (`-PskipUsbDownload=true` for offline builds)."
-  - "Injects shared `logback-test.xml` test configuration from `buildSrc` across subprojects without duplicating files."
+  - "Goal: a reusable desktop GUI shell for plugging in custom USB sensors/devices via native USB drivers (`libusb` / `usb4java`) from Java."
+  - "Uses Gradle artifact transforms and `ModuleLayer` wiring to integrate legacy `usb4java` and its Maven Central native JNI binaries (`Linux x86_64`, `Raspberry Pi`, `Windows`) into modern Java modules."
+  - "Builds an embedded SQLite USB ID database from `linux-usb.org/usb.ids` during the Gradle build (`-PskipUsbDownload=true` for offline builds), with shared multi-module test logging via `buildSrc`."
 detail_label: "Project Notes →"
 ---
 
-## Overview
+## Overview & Goal (Work in Progress)
 
-`usb_exemplary` started before AI coding tools as a Java + JavaFX desktop app for experimenting with custom USB devices, and turned into an in-depth exploration of **Java packaging, the Java Platform Module System (JPMS), native JNI loading, and Gradle build customization**.
+`usb_exemplary` is an ongoing **work in progress** started by hand before AI coding tools. The goal was to build a reusable JavaFX **GUI "shell"** for connecting custom USB sensors and hardware devices — specifically devices that require a native USB driver (`libusb` via `usb4java`) — while integrating that native layer cleanly into Java, getting everything working properly with the **Java Platform Module System (JPMS)**, and learning **Gradle** deeply along the way.
+
+Most of the work so far has focused on the module-system plumbing, multi-platform native JNI packaging, and Gradle build mechanics needed to support that GUI shell cleanly.
 
 ## Highlights
 
-### Legacy `usb4java` + Native JNI Inside Java Modules
-[`usb4java`](https://github.com/usb4java/usb4java) predates Java modules and ships platform-specific native JNI libraries (`libusb4java.so` / `.dll`) in separate Maven Central artifacts. Using Gradle artifact transforms and explicit module-layer resource exports, the build packages those native binaries cleanly for **Linux (`x86_64`)**, **Raspberry Pi**, and **Windows**.
+### Integrating Native USB Drivers with the Java Module System
+[`usb4java`](https://github.com/usb4java/usb4java) wraps `libusb` for low-level USB device access, but predates Java modules and ships platform-specific native JNI libraries (`libusb4java.so` / `.dll`) in separate Maven Central artifacts. Using Gradle artifact transforms and explicit `ModuleLayer` resource wiring, the build integrates those native binaries into proper JPMS modules that run on **Linux (`x86_64`)**, **Raspberry Pi**, and **Windows**.
 
 ### Build-Time SQLite `usb.ids` Database (`usbDb`)
-The `usbDb` module pulls the plain-text USB vendor/product list from `linux-usb.org/usb.ids` and builds a local **SQLite** database (`usbids.db`) during compilation:
+As another Gradle exercise, the `usbDb` subproject downloads the plain-text USB vendor/product registry from `linux-usb.org/usb.ids` and compiles an embedded **SQLite** database (`usbids.db`) during the build:
 
 ```bash
-# Run the JavaFX application
+# Run the JavaFX GUI shell
 ./gradlew run
 
 # Build offline without downloading linux-usb.org/usb.ids
 ./gradlew clean build -PskipUsbDownload=true
 ```
 
-### Shared Test Logging & Linux `udev` Rules
-- Centralizes `logback-test.xml` inside `buildSrc/src/main/resources` and wires it into each subproject's `processTestResources` task automatically.
-- Documents Linux `udev` rules (`/etc/udev/rules.d/90-myusb.rules`) for non-root access to custom USB vendor/product IDs.
+### Shared Multi-Module Test Logging & Linux `udev` Rules
+- Centralizes `logback-test.xml` inside `buildSrc/src/main/resources` and wires it into each subproject's `processTestResources` output automatically.
+- Includes reference Linux `udev` rules (`/etc/udev/rules.d/90-myusb.rules`) for granting non-root access to custom USB vendor/product IDs.
