@@ -52,7 +52,7 @@ hugo server -D
 ```
 
 - Starts a local dev server at **`http://localhost:1313/`**.
-- Live-reloads automatically whenever you edit any file in `content/`, `layouts/`, `static/`, or `hugo.toml`.
+- Live-reloads automatically whenever you edit any file in `content/`, `layouts/`, `assets/`, `static/`, or `hugo.toml`.
 - `-D` (`--buildDrafts`) includes draft pages (`draft: true`) during local preview.
 - Press `Ctrl+C` to stop.
 
@@ -74,6 +74,9 @@ earthtoernie.github.io/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # Automated GitHub Actions build & GitHub Pages deploy
+├── assets/
+│   └── css/
+│       └── site.css            # Light-theme stylesheet (minify + SHA-256 fingerprinted)
 ├── content/
 │   ├── _index.md               # Homepage Markdown & frontmatter
 │   └── projects/               # Individual project showcase Markdown pages
@@ -87,8 +90,6 @@ earthtoernie.github.io/
 ├── scripts/
 │   └── install-hugo.sh         # Fallback non-root Hugo Extended installer (used by CI)
 ├── static/
-│   ├── css/
-│   │   └── site.css            # Custom dark-mode engineering stylesheet
 │   └── images/                 # Project photos & screenshots served at /images/...
 ├── _CNAME                      # Parked custom domain note (copy to static/CNAME to activate)
 ├── hugo.toml                   # Site configuration & Chroma syntax-highlighting settings
@@ -107,12 +108,14 @@ All site pages are Markdown files inside `content/`:
    title: "My Hardware or Software Project"
    date: 2026-12-27
    draft: false
-   category: "non-ai"          # "non-ai" (shown first) or "ai"
-   era_label: "Pre-AI Project (Hand-Built):"
-   era_note: "Done before AI tools — designed and debugged by hand."
+   category: "non-ai"          # "non-ai" (Built by Hand / Pre-AI) or "ai" (AI-Assisted)
+   weight: 3                   # Display order within its section
    github_url: "https://github.com/earthtoernie/my-repo"
    tech: ["C", "RP2040 PIO", "KiCad"]
-   description: "One-line summary shown on project showcase cards."
+   description: "Short summary shown on the homepage card and page header."
+   highlights:
+     - "First bullet shown on the homepage card."
+     - "Second bullet shown on the homepage card."
    ---
 
    Write full Markdown documentation, images (`![Board](/images/board.jpg)`), and fenced code blocks here.
