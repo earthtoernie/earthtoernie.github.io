@@ -12,7 +12,7 @@ tech:
 image: "/images/projects/rotation_counter_pico_upright.jpg"
 image_alt: "Custom KiCad PCB with Raspberry Pi Pico, OLED display showing 0.512987 Hz from 2 pulses, GMR sensor, and gear tooth target"
 image_caption: "Custom KiCad carrier PCB, Pico H, live OLED readout (resolving 0.512987 Hz from just 2 gear-tooth pulses), and Allegro GMR sensor."
-description: "End-to-end hardware and C/C++ firmware build combining a custom KiCad sensor PCB with a three-state-machine RP2040 PIO reciprocal frequency counter — achieving multi-digit precision across a huge dynamic range from sub-Hertz gear-tooth rotation up to bench-generator frequencies."
+description: "Custom KiCad board and C/C++ RP2040 PIO firmware for reading gear-tooth speed from an Allegro `ATS19480` GMR sensor. Built before AI tools, with plenty of bench time spent debugging the PIO timing logic."
 highlights:
   - "True reciprocal counting (synchronizing the hardware gate to exact input signal edges rather than a blind fixed clock window) eliminates ±1-count error and delivers 6–8 digits of resolution from sub-Hertz speeds (e.g. `0.512987 Hz` in 2 pulses) up into MHz signals."
   - "Three lockstep RP2040 PIO state machines (`gate`, `clock_count`, `pulse_count`) coordinate via hardware side-set pins and internal PIO IRQs for deterministic, cycle-accurate gating with zero CPU interrupt jitter."

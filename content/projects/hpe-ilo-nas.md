@@ -13,7 +13,7 @@ tech:
 image: "/images/hpe-ilo-nas/01-main-pipeline-online.png"
 image_alt: "HPE iLO NAS Manager JavaFX desktop UI showing 4-step traffic-light boot and unlock pipeline"
 image_caption: "4-stage traffic-light pipeline: iLO Redfish → Power → Pre-Boot VSP LUKS Unlock → NAS SSH."
-description: "Java 25 + JavaFX 25 desktop manager for my HPE ProLiant MicroServer Gen10 Plus running encrypted Ubuntu Server and Samba (`SMB 3.1.1`) — built iteratively with AI coding tools to replace my earlier `expect`/bash scripts."
+description: "Java 25 + JavaFX desktop app for starting and unlocking my encrypted HPE ProLiant MicroServer Gen10 Plus NAS (Ubuntu Server + Samba). Put together with AI coding tools to replace my old `expect` and bash scripts."
 highlights:
   - "Powers on via iLO 5 Redfish, watches BIOS POST over iLO's SSH Virtual Serial Port (`vsp`), and unlocks the pre-boot OS LUKS prompt in one click."
   - "Stores credentials in Ubuntu's GNOME Keyring via Java 25's native Foreign Function & Memory (`libsecret`) API — no plaintext key files on disk."

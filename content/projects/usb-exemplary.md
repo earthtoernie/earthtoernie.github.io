@@ -9,7 +9,7 @@ tech:
   - "Gradle"
   - "usb4java / Native USB JNI"
   - "SQLite"
-description: "Work-in-progress Java + JavaFX GUI \"shell\" for connecting custom USB sensors and devices that need native USB driver access — built by hand before AI tools to get native USB libraries working cleanly with the Java Module System (`JPMS`) and learn Gradle in depth."
+description: "Work-in-progress JavaFX GUI \"shell\" for connecting custom USB sensors and devices that need a native USB driver. Started before AI tools to get native USB libraries working with the Java Module System (`JPMS`) and learn Gradle."
 highlights:
   - "Goal: a reusable desktop GUI shell for plugging in custom USB sensors/devices via native USB drivers (`libusb` / `usb4java`) from Java."
   - "Uses Gradle artifact transforms and `ModuleLayer` wiring to integrate legacy `usb4java` and its Maven Central native JNI binaries (`Linux x86_64`, `Raspberry Pi`, `Windows`) into modern Java modules."
