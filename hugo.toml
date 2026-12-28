@@ -1,5 +1,5 @@
 baseURL = "https://earthtoernie.github.io/"
-title = "Ernie (earthtoernie) — Hardware & Software Projects"
+title = "Ernie (earthtoernie) — Software Engineer"
 enableRobotsTXT = true
 
 [params]
@@ -7,7 +7,7 @@ enableRobotsTXT = true
   handle = "earthtoernie"
   github = "https://github.com/earthtoernie"
   github_repos = "https://github.com/earthtoernie?tab=repositories"
-  description = "Personal engineering page for Ernie (earthtoernie) — embedded electronics, C/C++, Linux servers, and Java/JavaFX projects, clearly separating hand-built Non-AI projects from AI-assisted work."
+  description = "Ernie (earthtoernie) — Software engineer experienced in Java, microservices, cloud deployment, and software architecture, with an electronics background and hands-on systems & hardware side projects."
 
 [markup]
   [markup.goldmark]
