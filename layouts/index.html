@@ -5,6 +5,11 @@
     <div class="intro-prose">
       {{ .Content }}
     </div>
+    <div class="project-links" style="margin-top: 1.15rem;">
+      <a class="btn btn-primary" href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">
+        GitHub Profile (@earthtoernie) ↗
+      </a>
+    </div>
   </section>
 
   {{ $projects := where .Site.RegularPages "Section" "projects" }}
