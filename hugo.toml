@@ -1,5 +1,4 @@
 baseURL = "https://earthtoernie.github.io/"
-locale = "en-US"
 title = "Ernie — earthtoernie"
 enableRobotsTXT = true
 

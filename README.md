@@ -1,53 +1,43 @@
-# earthtoernie.github.io — Personal Showcase & Build Guide
+# earthtoernie.github.io — Personal Showcase & Ubuntu Build Guide
 
 Personal engineering website and project showcase for **Ernie (`@earthtoernie`)**, published at **[https://earthtoernie.github.io/](https://earthtoernie.github.io/)**.
 
 ## Tech Stack
 
-- **Static Site Generator:** [Hugo Extended](https://gohugo.io/) (`v0.173.2`, single static Linux binary — **zero `node_modules` / npm packages**)
+- **Static Site Generator:** [Hugo](https://gohugo.io/) (single static binary — **zero `node_modules` or npm dependencies**)
 - **Content Format:** Standard Markdown (`.md`) with YAML frontmatter under `content/`
-- **Templates & Styling:** Custom semantic HTML5 templates (`layouts/`) + modern native CSS (`static/css/site.css`) + built-in Chroma code syntax highlighting (`github-dark`)
+- **Templates & Styling:** Custom semantic HTML5 templates (`layouts/`) + modern native CSS (`static/css/site.css`) + built-in Chroma syntax highlighting (`github-dark`)
 - **CI/CD Deployment:** GitHub Actions (`.github/workflows/deploy.yml`) building and deploying automatically to **GitHub Pages** on every push to `master`
 
 ---
 
-## Ubuntu Setup & Build Guide
+## Ubuntu Installation & Setup
 
-### 1. Prerequisites on Ubuntu
+### 1. Install Hugo & Git via `apt` (Recommended on Ubuntu)
 
-Only standard base utilities (`git`, `tar`, and `wget` or `curl`) are required. Verify or install them on Ubuntu with:
+On Ubuntu (e.g. Ubuntu 26.10 ships `hugo 0.162+` right in the official `universe` repository), install everything with `apt`:
 
 ```bash
-sudo apt update && sudo apt install -y git wget tar ca-certificates
+sudo apt update
+sudo apt install -y hugo git
 ```
 
-*(Optional, for authenticating `git push` over HTTPS via GitHub CLI):*
+*(Optional — install GitHub CLI for HTTPS git credential integration and checking Actions runs):*
 
 ```bash
 sudo apt install -y gh
 gh auth login
 ```
 
-### 2. Install Hugo Extended (Pinned Version, No `sudo` Required)
-
-This repository includes a self-contained bootstrap script (similar in spirit to `./gradlew`) that downloads the exact pinned **Hugo Extended `v0.173.2`** binary into `~/.local/bin/hugo`:
-
-```bash
-./scripts/install-hugo.sh
-```
-
-Verify `hugo` is on your `PATH`:
+Verify your installation:
 
 ```bash
 hugo version
-# Expected: hugo v0.173.2-... linux/amd64
 ```
 
-> **Tip:** Ubuntu automatically adds `~/.local/bin` to `PATH` on login when the directory exists. If a current shell doesn't see `hugo` yet, run:
-> ```bash
-> export PATH="$HOME/.local/bin:$PATH"
-> ```
-> *(Why use `./scripts/install-hugo.sh` instead of `sudo apt install hugo`? Ubuntu's `apt` package often lags several versions behind upstream Hugo releases; the bootstrap script keeps your local machine on the exact same Hugo version as GitHub Actions CI.)*
+> **Note on `~/.local/bin/hugo` & Alternative Ubuntu Installs:**
+> - **Ubuntu Snap (official upstream releases):** `sudo snap install hugo`
+> - **Non-root / pinned binary helper:** `./scripts/install-hugo.sh` downloads a pinned upstream Hugo Extended release into `~/.local/bin/hugo` (also used by GitHub Actions CI). If you switch to the `apt` package and previously ran the helper script, remove `~/.local/bin/hugo` (`rm -f ~/.local/bin/hugo`) so `/usr/bin/hugo` from `apt` takes precedence.
 
 ---
 
@@ -61,10 +51,10 @@ From the repository root:
 hugo server -D
 ```
 
-- Opens a local dev server at **`http://localhost:1313/`**.
-- Automatically live-reloads the browser whenever you edit any file in `content/`, `layouts/`, `static/`, or `hugo.toml`.
-- `-D` (`--buildDrafts`) includes draft pages (`draft: true`) while previewing locally.
-- Press `Ctrl+C` to stop the server.
+- Starts a local dev server at **`http://localhost:1313/`**.
+- Live-reloads automatically whenever you edit any file in `content/`, `layouts/`, `static/`, or `hugo.toml`.
+- `-D` (`--buildDrafts`) includes draft pages (`draft: true`) during local preview.
+- Press `Ctrl+C` to stop.
 
 ### Build the Production Static Site Locally
 
@@ -72,8 +62,8 @@ hugo server -D
 hugo --minify
 ```
 
-- Compiles the entire site into `./public/` (git-ignored) in ~10–50 ms.
-- Use `--printPathWarnings` (`hugo --minify --printPathWarnings`) if debugging template or asset paths.
+- Compiles the full static site into `./public/` (git-ignored) in ~10–50 ms.
+- Run `hugo --minify --printPathWarnings` to check for template or asset path warnings.
 
 ---
 
@@ -86,7 +76,7 @@ earthtoernie.github.io/
 │       └── deploy.yml          # Automated GitHub Actions build & GitHub Pages deploy
 ├── content/
 │   ├── _index.md               # Homepage Markdown & frontmatter
-│   └── projects/               # Individual project showcase Markdown pages (Phase 2+)
+│   └── projects/               # Individual project showcase Markdown pages
 ├── layouts/
 │   ├── index.html              # Homepage template
 │   ├── _default/
@@ -95,12 +85,12 @@ earthtoernie.github.io/
 │   │   └── list.html           # Section listing template
 │   └── partials/               # Reusable HTML components (cards, badges, banners)
 ├── scripts/
-│   └── install-hugo.sh         # One-command Ubuntu installer for pinned Hugo Extended
+│   └── install-hugo.sh         # Fallback non-root Hugo Extended installer (used by CI)
 ├── static/
 │   ├── css/
 │   │   └── site.css            # Custom dark-mode engineering stylesheet
 │   └── images/                 # Project photos & screenshots served at /images/...
-├── _CNAME                      # Parked custom domain note (move to static/CNAME to activate)
+├── _CNAME                      # Parked custom domain note (copy to static/CNAME to activate)
 ├── hugo.toml                   # Site configuration & Chroma syntax-highlighting settings
 └── README.md                   # This Ubuntu build & authoring guide
 ```
@@ -111,7 +101,7 @@ earthtoernie.github.io/
 
 All site pages are Markdown files inside `content/`:
 
-1. **Create a new page** (or generate one with `hugo new content projects/my-project.md`):
+1. **Create a new page** (or scaffold one with `hugo new content projects/my-project.md`):
    ```markdown
    ---
    title: "My Hardware or Software Project"
@@ -138,16 +128,13 @@ All site pages are Markdown files inside `content/`:
 
 ## Automated GitHub Pages Deployment
 
-- Repository **Settings → Pages → Build and deployment → Source** is configured to **GitHub Actions** (`build_type: workflow`).
-- Every push to `master` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which:
-  1. Installs the pinned Hugo Extended version via `./scripts/install-hugo.sh`.
-  2. Runs `hugo --minify`.
-  3. Publishes `./public/` directly to **[https://earthtoernie.github.io/](https://earthtoernie.github.io/)**.
-- Monitor live workflow runs from the CLI at any time with:
+- Repository **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions** (`build_type: workflow`).
+- Pushing to `master` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds with Hugo (`hugo --minify`) and deploys `./public/` directly to **[https://earthtoernie.github.io/](https://earthtoernie.github.io/)**.
+- Check recent deployment runs from Ubuntu terminal with:
   ```bash
   gh run list --limit 5
   ```
 
 ### Custom Domain (`earthtoernie.com`)
 
-The `_CNAME` file in the repo root is intentionally prefixed with `_` so GitHub Pages serves at `https://earthtoernie.github.io/` by default. If you later point DNS for `earthtoernie.com` to GitHub Pages, copy `_CNAME` to `static/CNAME` and update `baseURL` in `hugo.toml`.
+`_CNAME` in the repo root is intentionally prefixed with `_` so GitHub Pages serves at `https://earthtoernie.github.io/`. If you later point DNS for `earthtoernie.com` to GitHub Pages, copy `_CNAME` to `static/CNAME` and update `baseURL` in `hugo.toml`.
