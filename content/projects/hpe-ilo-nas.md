@@ -13,7 +13,7 @@ tech:
 image: "/images/hpe-ilo-nas/01-main-pipeline-online.png"
 image_alt: "HPE iLO NAS Manager JavaFX desktop UI showing 4-step traffic-light boot and unlock pipeline"
 image_caption: "4-stage traffic-light pipeline: iLO Redfish → Power → Pre-Boot VSP LUKS Unlock → NAS SSH."
-description: "Java 25 + JavaFX desktop app for starting and unlocking my encrypted HPE ProLiant MicroServer Gen10 Plus NAS (Ubuntu Server + Samba). Put together with AI coding tools to replace my old `expect` and bash scripts."
+description: "Java 25 + JavaFX desktop app for starting and unlocking my encrypted HPE ProLiant MicroServer Gen10 Plus NAS (Ubuntu Server + Samba). Vibe coded in a few hours to replace my old `expect` and bash scripts."
 highlights:
   - "Powers on via iLO 5 Redfish, watches BIOS POST over iLO's SSH Virtual Serial Port (`vsp`), and unlocks the pre-boot OS LUKS prompt in one click."
   - "Stores credentials in Ubuntu's GNOME Keyring via Java 25's native Foreign Function & Memory (`libsecret`) API — no plaintext key files on disk."
@@ -29,7 +29,7 @@ Looking at the screenshots, this app probably looks pretty complicated. There ar
 
 You don't actually need a program like this to run the server. You can always log into HPE iLO yourself to type the boot password, then SSH into Linux and run a couple of scripts to unlock your drives and mount your shares. I did it that way with scripts at first (preserved in [`archive/`](https://github.com/earthtoernie/hpe_ilo_nas/tree/main/archive)).
 
-I put this app together (with AI coding assistance) because in normal use it only takes a few seconds. You don't have to remember commands or open extra terminals. You just click the big traffic-light buttons across the top as they turn yellow and green, or hit the **Auto Start & Unlock** button and let it handle the whole boot on its own.
+I vibe coded this app in a few hours because in normal use it only takes a few seconds. You don't have to remember commands or open extra terminals. You just click the big traffic-light buttons across the top as they turn yellow and green, or hit the **Auto Start & Unlock** button and let it handle the whole boot on its own.
 
 ---
 
